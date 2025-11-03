@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>抽奖小页面</title>
+  <style>
+    .box{
+      width:400px;
+      height:300px;
+      border:1px solid #271515;
+      margin:0 auto;
+    }
+    .gift {
+      height:100px;
+      line-height: 100px;
+      background-color: #e128c3;
+      color: #fff;
+      text-align: center;
+    }
+    button {
+      width:50px;
+      height:30px;
+      background-color: #b130aa;
+      color: #fff;
+      margin-top: 10px;
+    }
+    #start{
+      margin-left:140px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="gift">开始抽奖啦！</div>
+    <button id="start">开始</button>
+    <button id="stop">结束</button>
+  </div>
+</body>
+<script>
+  //完成奖品设置
+  var gifts = ['谢谢惠顾','谢谢惠顾','谢谢惠顾','大疆Pocket 3','谢谢惠顾','谢谢惠顾','纸巾一包','谢谢惠顾','谢谢惠顾','纸巾一包','纸巾一包','纸巾一包','谢谢惠顾'];
+
+  //通过CSS 选择器（类选择器、ID 选择器）定位页面中的元素，并用变量保存
+  var gift = document.querySelector('.gift');//.gift 是类选择器（以 . 开头），表示查找文档中第一个 class="gift" 的元素（比如 <div class="gift"></div>）
+  var start = document.querySelector('#start');//ID 选择器（以 # 开头），表示查找文档中 id="start" 的元素（比如 <button id="start">开始</button>）
+  var stop = document.querySelector('#stop');
+  var timer = null;//计时器
+  start.onclick = function(){//start点击效果
+    timer = setInterval(function(){//计时器
+      for(var i=1;i<=gifts.length;i++){
+        gift.innerHTML=gifts[Math.floor(Math.random()*gifts.length)];
+        //从数组 gifts 中随机选取一个元素，gift.innerHTML=....:并将其...内容显示在页面的 gift 元素中
+      }
+    },20)
+  }
+  stop.onclick = function(){//stop点击效果
+    clearInterval(timer);//暂停时间
+  }
+</script>
+</html>
